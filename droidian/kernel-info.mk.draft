@@ -1,0 +1,41 @@
+# Draft only — do not use to build/flash until boot.img metadata is verified.
+VARIANT = android
+KERNEL_BASE_VERSION = 4.4.302-p6
+DEVICE_VENDOR = samsung
+DEVICE_MODEL = a10
+DEVICE_FULL_NAME = Samsung Galaxy A10 (SM-A105F)
+
+KERNEL_CONFIG_USE_FRAGMENTS = 1
+KERNEL_CONFIG_EXTRA_FRAGMENTS = oneui.config oneui2.config a10fix.config r16.config
+KERNEL_DEFCONFIG = exynos7885-a10_defconfig
+
+# R16.2-Diag's A10 package leaves the ROM DTB/DTBO partitions unchanged.
+KERNEL_IMAGE_WITH_DTB = 0
+KERNEL_IMAGE_WITH_DTB_OVERLAY = 0
+KERNEL_BUILD_TARGET = Image
+KERNEL_INITRAMFS_COMPRESSION = gz
+
+# Tentative values from the A10 Lineage device tree; verify against exact boot.img.
+KERNEL_BOOTIMAGE_PAGE_SIZE = 2048
+KERNEL_BOOTIMAGE_BASE_OFFSET = 0x10000000
+KERNEL_BOOTIMAGE_KERNEL_OFFSET = 0x00008000
+KERNEL_BOOTIMAGE_INITRAMFS_OFFSET = 0x01000000
+KERNEL_BOOTIMAGE_TAGS_OFFSET = 0x00000100
+
+# REQUIRED before this becomes usable: extract actual header version and cmdline.
+# KERNEL_BOOTIMAGE_VERSION = <inspect boot.img>
+# KERNEL_BOOTIMAGE_CMDLINE = <inspect boot.img; add console=tty0 droidian.lvm.prefer>
+
+# Do not auto-flash during initial development.
+FLASH_ENABLED = 0
+FLASH_INFO_MANUFACTURER = samsung
+FLASH_INFO_MODEL = SM-A105F
+
+# Toolchain settings: use the Proton Clang 13 toolchain from the R16 build.
+BUILD_CROSS = 1
+BUILD_TRIPLET = aarch64-linux-gnu-
+BUILD_CLANG_TRIPLET = aarch64-linux-gnu-
+BUILD_CC = clang
+BUILD_LLVM = 0
+CLANG_CUSTOM = 1
+# BUILD_PATH = <absolute path to Proton Clang 13 bin directory>
